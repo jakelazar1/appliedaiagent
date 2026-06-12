@@ -129,6 +129,66 @@ const DemoScripts = {
       { t: 3200, time: '5:33 PM',  type: 'result',  text: 'First session booked · Tuesday 9:00 AM' },
       { t: 4000, time: '5:33 PM',  type: 'action',  text: 'Coach briefed — client file ready' }
     ]
+  },
+
+  /* ── "A week with your teammate" — scenario scripts.
+       Each one includes the ask-first moment: the teammate drafts,
+       then waits for the owner's yes. ── */
+
+  'week-winery': {
+    agent: 'Your Teammate',
+    label: 'Winery & tasting room',
+    punchline: 'Your weekend, still yours.',
+    events: [
+      { t: 0,    time: 'Mon',  type: 'action', text: 'Confirmed a 6-top tasting for Saturday — inquiry came in at 11:48 PM' },
+      { t: 1300, time: 'Tue',  type: 'action', text: 'Caught a double-booked patio — moved one party, both confirmed' },
+      { t: 2600, time: 'Wed',  type: 'ask',    text: 'The Hendersons’ club shipment card failed twice. I drafted a friendly heads-up. Send it?' },
+      { t: 4600, time: '',     type: 'reply',  text: 'Yes' },
+      { t: 5500, time: 'Wed',  type: 'result', text: 'Sent. Card updated 20 minutes later — shipment saved' },
+      { t: 6600, time: 'Fri',  type: 'action', text: 'Weekly briefing in your inbox: 31 bookings, 4 club signups, 1 thing to read' }
+    ]
+  },
+
+  'week-home-services': {
+    agent: 'Your Teammate',
+    label: 'Home services',
+    punchline: 'The phone got answered. You stayed on the job.',
+    events: [
+      { t: 0,    time: 'Mon',  type: 'action', text: 'Answered a no-heat call at 10:51 PM — booked the 7:00 AM slot, tech briefed' },
+      { t: 1300, time: 'Tue',  type: 'action', text: 'Quoted a water-heater swap from your price book — 11 minutes after the request' },
+      { t: 2600, time: 'Thu',  type: 'ask',    text: 'The Alvarez invoice is 45 days out. I drafted a firm-but-friendly nudge. Send it?' },
+      { t: 4600, time: '',     type: 'reply',  text: 'Yes' },
+      { t: 5500, time: 'Thu',  type: 'result', text: 'Sent. Paid in full the next morning — $2,340' },
+      { t: 6600, time: 'Fri',  type: 'action', text: 'Weekly briefing: 23 calls handled, 9 jobs booked, zero missed' }
+    ]
+  },
+
+  'week-real-estate': {
+    agent: 'Your Teammate',
+    label: 'Real estate',
+    punchline: 'Every lead answered. Every showing on the books.',
+    events: [
+      { t: 0,    time: 'Sun',  type: 'action', text: 'Zillow lead at 9:47 PM — replied in 90 seconds, qualified, showing booked' },
+      { t: 1300, time: 'Tue',  type: 'action', text: 'Nudged 4 quiet buyers with new listings that match their search' },
+      { t: 2600, time: 'Wed',  type: 'ask',    text: 'The Kims went silent after Saturday’s showing. I drafted a check-in with two comparable homes. Send it?' },
+      { t: 4600, time: '',     type: 'reply',  text: 'Yes' },
+      { t: 5500, time: 'Wed',  type: 'result', text: 'Sent. They replied in an hour — second showing Friday' },
+      { t: 6600, time: 'Fri',  type: 'action', text: 'Weekly briefing: 12 leads worked, 5 showings set, 2 warming up' }
+    ]
+  },
+
+  'week-professional': {
+    agent: 'Your Teammate',
+    label: 'Professional services',
+    punchline: 'Your inbox worked for you this week.',
+    events: [
+      { t: 0,    time: 'Mon',  type: 'action', text: 'Onboarded a new client end to end — welcome, intake, first meeting booked' },
+      { t: 1300, time: 'Tue',  type: 'action', text: 'Chased the two missing documents for the Reyes file — both in by lunch' },
+      { t: 2600, time: 'Thu',  type: 'ask',    text: 'Acme’s retainer renewal is due next week. I drafted the renewal note with updated scope. Send it?' },
+      { t: 4600, time: '',     type: 'reply',  text: 'Yes' },
+      { t: 5500, time: 'Thu',  type: 'result', text: 'Sent. Signed by Friday — renewed at the new rate' },
+      { t: 6600, time: 'Fri',  type: 'action', text: 'Weekly briefing: 41 client questions answered, 3 flags, nothing missed' }
+    ]
   }
 };
 
@@ -168,12 +228,29 @@ function createDemoFeed(container, scriptId, opts) {
     s.events.forEach(ev => {
       const row = document.createElement('div');
       row.className = 'df-event df-event--' + ev.type;
-      row.innerHTML =
-        '<span class="df-time">' + ev.time + '</span>' +
-        '<div class="df-body">' +
-          (ev.who ? '<div class="df-who">' + ev.who + '</div>' : '') +
-          '<div class="df-text">' + ev.text + '</div>' +
-        '</div>';
+      if (ev.type === 'ask') {
+        // The permission moment: teammate speaks (serif voice), then asks
+        row.innerHTML =
+          '<span class="df-time">' + ev.time + '</span>' +
+          '<div class="df-body">' +
+            '<div class="df-text voice">' + ev.text + '</div>' +
+            '<div class="df-ask-pills">' +
+              '<span class="df-pill df-pill--yes">Yes</span>' +
+              '<span class="df-pill">Edit</span>' +
+              '<span class="df-pill">No</span>' +
+            '</div>' +
+          '</div>';
+      } else if (ev.type === 'reply') {
+        row.innerHTML =
+          '<div class="df-body"><div class="df-text">' + ev.text + '</div></div>';
+      } else {
+        row.innerHTML =
+          '<span class="df-time">' + ev.time + '</span>' +
+          '<div class="df-body">' +
+            (ev.who ? '<div class="df-who">' + ev.who + '</div>' : '') +
+            '<div class="df-text">' + ev.text + '</div>' +
+          '</div>';
+      }
       feed.appendChild(row);
     });
 
@@ -181,12 +258,20 @@ function createDemoFeed(container, scriptId, opts) {
 
     if (reduced) {
       rows.forEach(r => r.classList.add('on'));
+      feed.querySelectorAll('.df-pill--yes').forEach(p => p.classList.add('picked'));
       punch.classList.add('on');
       return;
     }
 
     s.events.forEach((ev, i) => {
       timers.push(setTimeout(() => rows[i].classList.add('on'), ev.t + 400));
+      if (ev.type === 'ask') {
+        // owner taps Yes a beat after the question lands
+        timers.push(setTimeout(() => {
+          const pill = rows[i].querySelector('.df-pill--yes');
+          if (pill) pill.classList.add('picked');
+        }, ev.t + 1450));
+      }
     });
     const last = s.events[s.events.length - 1].t;
     timers.push(setTimeout(() => punch.classList.add('on'), last + 1300));
