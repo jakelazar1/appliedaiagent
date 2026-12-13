@@ -838,7 +838,9 @@ nav a[aria-current]::after {
 }
 .approach {
   align-items: center;
-  scroll-margin-top: calc(48px - var(--space));
+  grid-template-columns: 38% 57%;
+  row-gap: clamp(40px, 4.15vw, 80px);
+  scroll-margin-top: calc(46px - var(--space));
 }
 .approach h2 {
   font-size: clamp(44px, 5.5vw, 94px);
@@ -848,59 +850,120 @@ nav a[aria-current]::after {
   margin-top: 0.045em;
   white-space: nowrap;
 }
-.process {
-  background: var(--ink);
-  color: var(--paper);
-  overflow: hidden;
-  border-radius: 24px;
-  box-shadow: 0 16px 40px -20px #28271740;
+/* Individual sets float above the paper, with open space between them. */
+.passage {
+  min-width: 0;
+  margin-inline: -5%;
 }
-.weave {
+.passage-art {
+  position: relative;
+  aspect-ratio: 8/5;
+  filter: drop-shadow(0 2px 2px #242c2c19) drop-shadow(0 14px 11px #15262b22);
+}
+.passage-art :is(img, canvas) {
+  position: absolute;
+  inset: 0;
   width: 100%;
-  height: auto;
-  margin-bottom: -1%;
+  height: 100%;
+  user-select: none;
+}
+.passage-art canvas {
+  touch-action: pan-y pinch-zoom;
+}
+.passage.is-interactive img {
+  visibility: hidden;
+}
+.passage figcaption {
+  visibility: hidden;
+  justify-content: center;
+  font-size: 11px;
+  letter-spacing: 0.065em;
+  color: #605e59;
+  gap: 8px;
+  margin-top: 4px;
+}
+.passage.is-interactive figcaption {
+  visibility: visible;
+}
+.passage figcaption span {
+  display: none;
+}
+.passage:not(.is-paused) .steer-mouse,
+.passage.is-paused .steer-paused {
+  display: inline;
+}
+@media (pointer: coarse) {
+  .passage:not(.is-paused) .steer-mouse {
+    display: none;
+  }
+  .passage:not(.is-paused) .steer-touch {
+    display: inline;
+  }
+}
+.passage:has(canvas:focus-visible) :is(.steer-mouse, .steer-touch) {
+  display: none;
+}
+.passage:not(.is-paused):has(canvas:focus-visible) .steer-keys {
+  display: inline;
 }
 .steps {
+  grid-column: 1/-1;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: clamp(24px, 4vw, 72px);
   counter-reset: step;
   list-style: none;
-  padding: clamp(22px, 2.5vw, 46px) clamp(24px, 3.1vw, 52px) clamp(28px, 2.9vw, 48px);
-}
-.weave:not([hidden]) + .steps {
-  padding-top: 0;
+  padding: 0;
 }
 .steps li {
+  border-top: 1px solid var(--rule);
+  padding-top: clamp(18px, 1.7vw, 32px);
   counter-increment: step;
-  display: grid;
-  grid-template-columns: clamp(32px, 3.5vw, 56px) 1fr;
-}
-.steps li::before {
-  content: counter(step, decimal-leading-zero);
-  grid-row: 1 / 3;
-  padding-top: 0.4em;
-  font: 500 clamp(12px, 1vw, 16px) / 1.3 var(--mono);
-  color: #ff8051;
-  letter-spacing: 0.03em;
-}
-.steps li + li {
-  border-top: 1px solid #ffffff24;
-  margin-top: clamp(19px, 1.66vw, 30px);
-  padding-top: clamp(19px, 1.66vw, 30px);
 }
 .steps h3 {
-  font-weight: 550;
-  font-size: clamp(20px, 1.75vw, 29px);
+  display: flex;
+  align-items: baseline;
+  gap: clamp(12px, 1vw, 20px);
+  font-weight: 570;
+  font-size: clamp(19px, 1.72vw, 29px);
   line-height: 1.2;
-  letter-spacing: -0.033em;
+  letter-spacing: -0.036em;
+}
+.steps h3::before {
+  content: counter(step, decimal-leading-zero);
+  font: 500 clamp(12px, 1vw, 16px) / 1.3 var(--mono);
+  color: #bf420e;
+  letter-spacing: 0.03em;
 }
 .steps p {
-  font-size: clamp(16px, 1.22vw, 20px);
-  letter-spacing: -0.01em;
+  font-size: clamp(16px, 1.23vw, 20px);
+  letter-spacing: -0.014em;
   line-height: 1.5;
-  margin-top: 7px;
-  color: #cbcbc4;
+  margin-top: 11px;
+  color: var(--copy);
   text-wrap: pretty;
 }
-
+@media (max-width: 1050px) {
+  .steps {
+    gap: 2.8vw;
+  }
+  .steps h3 {
+    font-size: clamp(18px, 1.94vw, 22px);
+  }
+}
+@media (max-width: 920px) {
+  .steps {
+    gap: 20px;
+  }
+  .steps h3 {
+    display: block;
+    text-wrap: balance;
+  }
+  .steps h3::before {
+    display: block;
+    margin-bottom: 10px;
+  }
+}
 .about {
   border-top: 1px solid var(--rule);
 }
@@ -1288,11 +1351,22 @@ footer {
   .approach h2 {
     font-size: clamp(44px, 12.8vw, 70px);
   }
-  .process {
-    border-radius: 18px;
-  }
   .steps {
-    padding: 26px clamp(18px, 5.8vw, 36px);
+    grid-template-columns: 1fr;
+    gap: 22px;
+  }
+  .steps li {
+    padding-top: 20px;
+  }
+  .steps h3 {
+    display: flex;
+    font-size: 20px;
+  }
+  .steps h3::before {
+    margin: 0;
+  }
+  .steps p {
+    margin-top: 8px;
   }
   .about .wrap {
     gap: 20px;
@@ -1387,6 +1461,10 @@ footer {
 }
 
 @media (max-width: 350px) {
+  .masthead .brand {
+    font-size: 15.5px;
+    gap: 6px;
+  }
   .sculpture .circle {
     width: 33px;
     height: 33px;
