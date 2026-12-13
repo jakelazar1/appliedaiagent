@@ -15,14 +15,33 @@ function showTime() {
 showTime();
 setInterval(showTime, 30000);
 
-// Older bookmarks for the examples now lead to the approach section.
-if (document.querySelector('#workflows')) {
-  function openApproachFromOldLink() {
-    if (['#process', '#features', '#week'].includes(location.hash)) location.replace('#workflows');
-  }
-  openApproachFromOldLink();
-  window.addEventListener('hashchange', openApproachFromOldLink);
+// Keep section links useful for bookmarks and visitors without JavaScript.
+// On the site, scroll and move focus without leaving a fragment in the URL.
+function followSection(hash, instant = false) {
+  const id = ['#process', '#features', '#week'].includes(hash) ? 'workflows' : hash.slice(1);
+  const target = document.getElementById(id);
+  if (!target) return false;
+  if (!target.hasAttribute('tabindex')) target.tabIndex = -1;
+  target.focus({ preventScroll: true });
+  target.scrollIntoView({ block: 'start', behavior: instant ? 'instant' : 'auto' });
+  return true;
 }
+function openAddress() {
+  if (location.protocol === 'file:') return;
+  const hash = location.hash;
+  if (hash || location.search || location.pathname.endsWith('/index.html')) {
+    history.replaceState(history.state, '', './');
+  }
+  if (hash) followSection(hash, true);
+}
+openAddress();
+window.addEventListener('hashchange', openAddress);
+document.querySelectorAll('a[href^="#"]').forEach((link) => {
+  link.addEventListener('click', (e) => {
+    if (e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;
+    if (followSection(link.hash)) e.preventDefault();
+  });
+});
 
 // Mobile navigation
 const masthead = document.querySelector('.masthead');

@@ -1,0 +1,8 @@
+# Only site files belong in the GitHub Pages build.
+exclude:
+  - "01-product"
+  - "04-outreach"
+  - "docs"
+  - "STRUCTURE.md"
+  - "README.md"
+  - ".claude"

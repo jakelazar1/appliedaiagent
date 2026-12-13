@@ -1,151 +1,30 @@
-# Applied AI Agent — Current Structure
+# Applied AI Agent
 
-**Last Updated:** June 11, 2026  
-**Status:** Live website deployed to AppliedAIAgent.ai (deployed via Claude Code)
+The repository root is the single copy of the website. GitHub Pages builds the root of `main` and serves it at [appliedaiagent.ai](https://appliedaiagent.ai/). There is no build or copy step to run locally.
 
----
+## Pages and assets
 
-## Folder Organization
+- `index.html` contains the homepage and short meeting request form.
+- `contact/index.html` serves the standalone form at `/contact/`.
+- `contact.html` and `work.html` redirect old bookmarks.
+- `style.css` and `main.js` handle the shared layout, navigation and meeting request.
+- `assets/` contains fonts, artwork and the interactive scenes. `sculpture.js` draws the orange sculpture. `passage.js` draws the 15 TVs and handles steering. The whale stays inside the glass. The static image and lightweight poses are in `passage.webp` and `whale-poses.webp`.
+- `trackrecord-pilot.html` is a separate standalone page. Keep its existing address.
+- `CNAME` configures the custom domain.
 
-```
-appliedaiagent/
-├── 01-product/              Product strategy & core concepts
-│   └── PRODUCT.md
-│
-├── 02-marketing/            Marketing materials (empty - briefs are in live-website/)
-│
-├── 03-operations/           Internal operations & processes
-│   └── (not yet used)
-│
-├── 04-outreach/             Sales & client outreach
-│   ├── 01-OUTREACH-STRATEGY.md
-│   ├── 02-IMPLEMENTATION-TOOLKIT.md
-│   ├── 03-QUICK-REFERENCE.md
-│   ├── QUICK-START.txt
-│   ├── README.md
-│   ├── DELIVERY-SUMMARY.txt
-│   └── outreach_dashboard.html
-│
-├── 05-research/             Market research & competitive analysis
-│   └── (not yet used)
-│
-├── live-website/            ⭐ LIVE DEPLOYED WEBSITE (GitHub Pages)
-│   ├── index.html           (35K - homepage with Mission Control dashboard)
-│   ├── work.html            (24K - use cases/portfolio page)
-│   ├── contact.html         (12K - contact form)
-│   ├── style.css            (34K - styling with OKLCH colors)
-│   ├── main.js              (7.3K - core interactivity)
-│   ├── demo-engine.js       (11K - demo functionality)
-│   ├── CNAME                (GitHub Pages domain config)
-│   ├── create_brief.py      (morning brief generator)
-│   └── daily_morning_brief.html (morning brief template)
-│
-├── assets/                  Images, logos, icons
-│   └── (not yet used)
-│
-├── docs/                    Project documentation
-│   └── CLAUDE.md            (Claude Code project context)
-│
-├── .claude/                 Claude Code configuration
-│   ├── launch.json          (project launcher)
-│   ├── settings.local.json  (local settings)
-│   ├── commands/            (custom commands)
-│   └── rewrite-prompt.txt   (rewrite instructions)
-│
-├── .git/                    Git repository (DO NOT EDIT)
-│   └── (version control)
-│
-└── .gitignore               Git ignore rules
+## Local checks
 
+From the repository root, run the following commands.
+
+```sh
+node --check main.js
+node --check assets/sculpture.js
+node --check assets/passage.js
+python3 -m http.server 8181 --bind 127.0.0.1
 ```
 
----
+Test `/`, `/contact/`, and the legacy links. Check mouse, keyboard and touch steering. Verify that the meeting dialog opens and closes. Mock Formspree when testing submissions to avoid sending a real request.
 
-## Quick Reference
+## Publishing
 
-### I Want to...
-
-**...review the live website**
-→ Open: `live-website/index.html` in your browser (or visit AppliedAIAgent.ai)
-
-**...modify the homepage**
-→ Edit: `live-website/index.html`
-
-**...update the use cases page**
-→ Edit: `live-website/work.html`
-
-**...change the styling**
-→ Edit: `live-website/style.css` (OKLCH color system)
-
-**...add interactivity**
-→ Edit: `live-website/main.js` or `live-website/demo-engine.js`
-
-**...update the contact form**
-→ Edit: `live-website/contact.html`
-
-**...view outreach strategy**
-→ Read: `04-outreach/01-OUTREACH-STRATEGY.md`
-
-**...understand the product**
-→ Read: `01-product/PRODUCT.md`
-
----
-
-## Design System
-
-**Colors:** OKLCH (warm indigo hero + paper surfaces)  
-**Font:** Inter  
-**Dashboard:** Mission Control (animated metrics + activity feed)  
-**Layout:** Responsive, mobile-first
-
----
-
-## Deployment & Workflow
-
-### Local Development
-1. Edit files in `~/Local/appliedaiagent/live-website/`
-2. Test locally in browser
-
-### Git & GitHub
-1. Commit changes: `git add . && git commit -m "message"`
-2. Push to main: `git push origin main`
-3. GitHub Pages auto-deploys (1-2 minutes)
-
-### Backup Sync
-- **Daily (midnight):** `~/Local/appliedaiagent/` → `~/Desktop/jake-hub/appliedaiagent/` (cron job)
-- **Weekly (Sundays 2 AM):** Full ~/.hermes backup → Desktop/iCloud
-
-### Live Site
-- **URL:** AppliedAIAgent.ai
-- **Hosted on:** GitHub Pages
-- **Domain:** Configured in `live-website/CNAME`
-
----
-
-## Important Notes
-
-- **All live website files are in `live-website/` folder** — This is the source of truth
-- **No old design briefs or iterations** — All outdated documents deleted (June 11, 2026)
-- **GitHub Pages deploys on every push** — Changes live within 1-2 minutes
-- **Git tracks all changes** — Check history: `git log --oneline`
-- **Don't edit on Desktop** — Always work in `~/Local/appliedaiagent/`
-
----
-
-## Future Structure Updates
-
-**⚠️ IMPORTANT:** If you update the website structure in the future, I will ask you to confirm:
-- New constraints or requirements
-- Which old documents should be deleted
-- How to reorganize files
-- What the new structure should document
-
-This prevents outdated files from confusing Hermes and giving incorrect instructions.
-
----
-
-**Next Steps:**
-- Website is live and deployed
-- Use `live-website/` folder for all updates
-- Commit and push changes to auto-deploy
-- Backup syncs daily to Desktop/iCloud
+Push reviewed changes to `main` and check the GitHub Pages deployment. The build excludes the product, outreach and documentation directories via `_config.yml`. The repository is public, so excluded files and their history remain visible on GitHub. Keep confidential records and credentials outside the repository.
