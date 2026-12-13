@@ -1,189 +1,133 @@
-/* Applied AI Agent — Shared JS */
-
-// ── GLOBAL FUNCTIONS ──
-
-function closeMobileMenu() {
-    const btn = document.getElementById('hamburger');
-    const menu = document.getElementById('mobileMenu');
-    if (btn) btn.classList.remove('open');
-    if (menu) menu.classList.remove('open');
-    document.body.style.overflow = '';
-}
-
-function openModal() {
-    closeMobileMenu();
-    const m = document.getElementById('demoModal');
-    if (m) { m.classList.add('open'); document.body.style.overflow = 'hidden'; }
-}
-
-function closeModal() {
-    const m = document.getElementById('demoModal');
-    if (m) { m.classList.remove('open'); document.body.style.overflow = ''; }
-}
-
-async function submitModal() {
-    const f = document.getElementById('modalForm');
-    const s = document.getElementById('modalSuccess');
-    const btn = f ? f.querySelector('.btn-submit') : null;
-    if (!f || !s) return;
-    if (btn) { btn.disabled = true; btn.textContent = 'Sending…'; }
-
-    // Collect form data as JSON for FormSubmit
-    const data = new FormData(f);
-    try {
-        const res = await fetch('https://formspree.io/f/xlgkepla', {
-            method: 'POST', body: data, headers: { 'Accept': 'application/json' }
-        });
-        if (res.ok) { f.style.display = 'none'; s.style.display = 'block'; }
-        else { if (btn) { btn.disabled = false; btn.textContent = 'Schedule My Free Assessment'; } }
-    } catch (_) {
-        if (btn) { btn.disabled = false; btn.textContent = 'Schedule My Free Assessment'; }
-    }
-}
-
-async function submitContactForm() {
-    const f = document.getElementById('contactForm');
-    const s = document.getElementById('contactSuccess');
-    const btn = f ? f.querySelector('.btn-submit') : null;
-    if (!f || !s) return;
-    if (btn) { btn.disabled = true; btn.textContent = 'Sending…'; }
-    const data = new FormData(f);
-    try {
-        const res = await fetch('https://formspree.io/f/xlgkepla', {
-            method: 'POST', body: data, headers: { 'Accept': 'application/json' }
-        });
-        if (res.ok) { f.style.display = 'none'; s.style.display = 'block'; }
-        else { if (btn) { btn.disabled = false; btn.textContent = 'Schedule My Free Assessment'; } }
-    } catch (_) {
-        if (btn) { btn.disabled = false; btn.textContent = 'Schedule My Free Assessment'; }
-    }
-}
-
-// ── INIT ──
-
-document.addEventListener('DOMContentLoaded', function () {
-
-    // NAV SCROLL BEHAVIOR — transparent over dark hero, white when scrolled
-    const nav = document.getElementById('nav');
-    const hero = document.querySelector('.hero');
-    if (nav && hero) {
-        const heroObs = new IntersectionObserver(
-            ([entry]) => {
-                nav.classList.toggle('over-dark', entry.isIntersecting);
-                nav.classList.toggle('over-light', !entry.isIntersecting);
-            },
-            { threshold: 0, rootMargin: '-80px 0px 0px 0px' }
-        );
-        heroObs.observe(hero);
-    } else if (nav) {
-        nav.classList.remove('over-dark');
-        nav.classList.add('over-light');
-    }
-
-    // HAMBURGER
-    const hamburger = document.getElementById('hamburger');
-    const mobileMenu = document.getElementById('mobileMenu');
-    if (hamburger && mobileMenu) {
-        hamburger.addEventListener('click', () => {
-            hamburger.classList.toggle('open');
-            mobileMenu.classList.toggle('open');
-            document.body.style.overflow = mobileMenu.classList.contains('open') ? 'hidden' : '';
-        });
-        mobileMenu.querySelectorAll('a').forEach(a => a.addEventListener('click', closeMobileMenu));
-    }
-
-    // ESC TO CLOSE MODAL
-    document.addEventListener('keydown', e => { if (e.key === 'Escape') closeModal(); });
-
-    // FLOATING DEMO BUTTON
-    const floatBtn = document.getElementById('floatBtn');
-    if (floatBtn && hero) {
-        new IntersectionObserver(([entry]) => {
-            floatBtn.classList.toggle('visible', !entry.isIntersecting);
-        }, { threshold: 0 }).observe(hero);
-    }
-
-    // FADE-IN OBSERVER — with sibling stagger capped at 3
-    const fadeObs = new IntersectionObserver((entries) => {
-        entries.forEach(entry => {
-            if (!entry.isIntersecting) return;
-            const el = entry.target;
-
-            // Testimonial uses clip-path reveal — no stagger needed
-            if (el.classList.contains('testimonial-quote')) {
-                el.classList.add('on');
-                fadeObs.unobserve(el);
-                return;
-            }
-
-            // Stagger siblings within same parent, cap at 3
-            const siblings = Array.from(el.parentElement.querySelectorAll('.fade:not(.on)'));
-            const idx = Math.min(siblings.indexOf(el), 2);
-            el.style.transitionDelay = (idx * 0.07) + 's';
-            el.classList.add('on');
-            fadeObs.unobserve(el);
-        });
-    }, { threshold: 0, rootMargin: '0px 0px -40px 0px' });
-    document.querySelectorAll('.fade, .project').forEach(el => fadeObs.observe(el));
-
-    // CARD FADE-IN ON SCROLL (new cards)
-    const cardFadeObs = new IntersectionObserver((entries) => {
-        entries.forEach((e, i) => {
-            if (e.isIntersecting) {
-                setTimeout(() => e.target.classList.add('fade-in'), i * 100);
-                cardFadeObs.unobserve(e.target);
-            }
-        });
-    }, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
-    document.querySelectorAll('.outcome-card, .step-card, .industry-card').forEach(el => cardFadeObs.observe(el));
-
-    // Failsafe: force all fades visible after 3 seconds
-    setTimeout(() => {
-        document.querySelectorAll('.fade').forEach(el => el.classList.add('on'));
-    }, 3000);
-
-    // STATS COUNT-UP
-    const statEls = document.querySelectorAll('[data-count]');
-    if (statEls.length) {
-        function easeOut(t) { return 1 - Math.pow(1 - t, 3); }
-        function animateCount(el) {
-            const target = +el.dataset.count;
-            const suffix = el.dataset.suffix || '';
-            const duration = 1500;
-            const start = performance.now();
-            function tick(now) {
-                const p = Math.min((now - start) / duration, 1);
-                el.textContent = Math.round(easeOut(p) * target) + suffix;
-                if (p < 1) requestAnimationFrame(tick);
-            }
-            requestAnimationFrame(tick);
-        }
-        const statObs = new IntersectionObserver((entries) => {
-            entries.forEach(e => {
-                if (e.isIntersecting) { animateCount(e.target); statObs.unobserve(e.target); }
-            });
-        }, { threshold: 0.3 });
-        statEls.forEach(el => statObs.observe(el));
-    }
-
-    // FAQ ACCORDION
-    const faqItems = document.querySelectorAll('.faq-item');
-    faqItems.forEach(item => {
-        const btn = item.querySelector('.faq-question');
-        const answer = item.querySelector('.faq-answer');
-        if (!btn || !answer) return;
-        btn.addEventListener('click', () => {
-            const isOpen = item.classList.contains('open');
-            faqItems.forEach(i => {
-                i.classList.remove('open');
-                const a = i.querySelector('.faq-answer');
-                if (a) a.style.maxHeight = '0';
-            });
-            if (!isOpen) {
-                item.classList.add('open');
-                answer.style.maxHeight = answer.scrollHeight + 'px';
-            }
-        });
-    });
-
+const clocks = document.querySelectorAll('.clock');
+const sonomaTime = new Intl.DateTimeFormat('en-US', {
+  timeZone: 'America/Los_Angeles',
+  hour: 'numeric',
+  minute: '2-digit',
+  timeZoneName: 'short',
 });
+function showTime() {
+  const now = new Date();
+  clocks.forEach((clock) => {
+    clock.dateTime = now.toISOString();
+    clock.textContent = sonomaTime.format(now);
+  });
+}
+showTime();
+setInterval(showTime, 30000);
+
+// Older bookmarks for the examples now lead to the approach section.
+if (document.querySelector('#workflows')) {
+  function openApproachFromOldLink() {
+    if (['#process', '#features', '#week'].includes(location.hash)) location.replace('#workflows');
+  }
+  openApproachFromOldLink();
+  window.addEventListener('hashchange', openApproachFromOldLink);
+}
+
+// Mobile navigation
+const masthead = document.querySelector('.masthead');
+const menu = masthead.querySelector('.menu-button');
+function setMenu(open) {
+  masthead.classList.toggle('menu-open', open);
+  menu.setAttribute('aria-expanded', String(open));
+  menu.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+}
+menu.addEventListener('click', (e) => {
+  const open = !masthead.classList.contains('menu-open');
+  setMenu(open);
+  if (open && e.detail === 0) masthead.querySelector('nav a').focus();
+});
+document.addEventListener('click', (e) => {
+  if (!menu.contains(e.target)) setMenu(false);
+});
+document.addEventListener('focusin', (e) => {
+  if (!masthead.contains(e.target)) setMenu(false);
+});
+document.addEventListener('keydown', (e) => {
+  if (e.key === 'Escape' && masthead.classList.contains('menu-open')) {
+    setMenu(false);
+    menu.focus();
+  }
+});
+matchMedia('(max-width:820px)').addEventListener('change', () => setMenu(false));
+function updateHeader() {
+  masthead.classList.toggle('is-stuck', scrollY > 4);
+}
+updateHeader();
+window.addEventListener('scroll', updateHeader, { passive: true });
+
+// On contact, the booking links take visitors straight to the form.
+// Elsewhere, use the same fields in a native, keyboard-accessible dialog.
+const dialog = document.querySelector('#demoModal');
+const inquiry = document.querySelector('.inquiry');
+const success = document.querySelector('.success');
+document.querySelectorAll('[data-book]').forEach((link) => {
+  link.addEventListener('click', (e) => {
+    if (e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;
+    if (dialog) {
+      if (!dialog.showModal) return;
+      e.preventDefault();
+      dialog.showModal();
+      dialog.scrollTop = 0;
+    } else {
+      e.preventDefault();
+      const target = success.hidden ? inquiry : success;
+      target.scrollIntoView({ block: 'center' });
+      (target.querySelector('input[name="name"]') || target).focus({ preventScroll: true });
+    }
+  });
+});
+if (dialog) {
+  dialog
+    .querySelectorAll('[data-close]')
+    .forEach((btn) => btn.addEventListener('click', () => dialog.close()));
+  dialog.addEventListener('click', (e) => {
+    if (e.target === dialog) dialog.close();
+  });
+}
+inquiry.addEventListener('submit', async (e) => {
+  e.preventDefault();
+  const button = inquiry.querySelector('button[type="submit"]');
+  if (button.disabled) return;
+  const error = inquiry.querySelector('.form-error');
+  const title = button.querySelector('span');
+  error.hidden = true;
+  button.disabled = true;
+  title.textContent = 'Sending…';
+  const controller = new AbortController();
+  const timeout = setTimeout(() => controller.abort(), 20000);
+  try {
+    const response = await fetch(inquiry.action, {
+      method: 'POST',
+      headers: { Accept: 'application/json' },
+      body: new FormData(inquiry),
+      signal: controller.signal,
+    });
+    if (!response.ok) throw Error('Form submission failed');
+    inquiry.reset();
+    inquiry.hidden = true;
+    success.hidden = false;
+    if (dialog) dialog.querySelector('.form-copy').hidden = true;
+    if (!dialog || dialog.open) success.focus();
+  } catch {
+    error.hidden = false;
+  } finally {
+    clearTimeout(timeout);
+    button.disabled = false;
+    title.textContent = 'Request a meeting';
+  }
+});
+
+// Reveal supporting sections when they come into view. Keep deep links and
+// keyboard navigation immediate, even if an observer hasn't fired yet.
+const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
+if (!reducedMotion.matches && window.IntersectionObserver) {
+  const reveal = new IntersectionObserver((entries) => {
+    for (const entry of entries) {
+      if (!entry.isIntersecting) continue;
+      entry.target.classList.add('enter');
+      reveal.unobserve(entry.target);
+    }
+  });
+  document.querySelectorAll('.approach,.about .wrap,.closing .wrap').forEach((el) => reveal.observe(el));
+}

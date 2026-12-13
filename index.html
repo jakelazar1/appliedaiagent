@@ -1,788 +1,513 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Applied AI Agent — Meet your new teammate</title>
-    <meta name="description" content="An employee that texts you before it acts. One AI teammate, custom-built for your business — it runs your busywork around the clock, and I stay responsible for it.">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Source+Serif+4:ital,opsz,wght@1,8..60,400..700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="style.css">
-    <style>
+<!doctype html>
+<html lang="en" id="top">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Applied AI Agent — AI systems for small businesses in Sonoma</title>
+    <meta
+      name="description"
+      content="Jake Lazar designs AI systems around the existing workflows of wineries and small businesses in Sonoma and across wine country. Request a free 15-minute call."
+    />
+    <link rel="canonical" href="https://appliedaiagent.ai/" />
+    <meta property="og:site_name" content="Applied AI Agent" />
+    <meta property="og:title" content="Applied AI Agent — AI systems for small businesses in Sonoma" />
+    <meta
+      property="og:description"
+      content="Jake Lazar designs AI systems around the existing workflows of wineries and small businesses in Sonoma and across wine country. Request a free 15-minute call."
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://appliedaiagent.ai/" />
+    <meta property="og:image" content="https://appliedaiagent.ai/assets/share.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta
+      property="og:image:alt"
+      content="Applied AI Agent. AI systems for small business in Sonoma, California."
+    />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="theme-color" content="#f8f8f4" />
+    <link rel="icon" href="assets/mark.svg" type="image/svg+xml" />
+    <link
+      rel="preload"
+      href="assets/fonts/dm-sans-latin-wght-normal.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    <link
+      rel="preload"
+      href="assets/fonts/instrument-serif-latin-400-italic.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    <link rel="stylesheet" href="style.css" />
+    <script defer src="main.js"></script>
+    <script defer src="assets/sculpture.js"></script>
+    <script defer src="demo-engine.js"></script>
+  </head>
+  <body class="page-index">
+    <a class="skip" href="#main">Skip to content</a>
+    <header class="masthead">
+      <div class="wrap head-inner">
+        <a href="index.html" class="brand"
+          ><img src="assets/mark.svg" alt="" width="38" height="38" />Applied AI Agent</a
+        >
+        <nav aria-label="Main navigation" id="navigation">
+          <a href="#workflows">My approach</a><a href="#about">About Jake</a
+          ><a href="contact.html">Contact</a>
+        </nav>
+        <div class="nav-actions">
+          <a href="contact.html" class="btn dark small" data-book
+            >Book a call
+            <svg
+              class="icon up"
+              width="20"
+              height="20"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.75"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <path d="M5 19 19 5M5 5h14v14" /></svg
+          ></a>
+          <button class="menu-button" aria-expanded="false" aria-label="Open menu" aria-controls="navigation">
+            <svg
+              class="icon"
+              width="24"
+              height="24"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.75"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <path d="M2 8H22M2 16H22" /></svg
+            ><svg
+              class="icon"
+              width="20"
+              height="20"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.75"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <path d="m5 5 14 14M5 19 19 5" />
+            </svg>
+          </button>
+        </div>
+      </div>
+    </header>
+    <main id="main">
+      <section class="hero wrap" id="home" aria-labelledby="intro">
+        <div class="intro">
+          <p class="label location">
+            <span class="beacon"></span> Sonoma, CA <span class="line"></span>
+            <time class="clock">Pacific time</time>
+          </p>
+          <h1 id="intro">
+            AI systems for<br /><em>small business<span class="period">.</span></em>
+          </h1>
+          <p class="lede">
+            I’m Jake Lazar. I design AI systems that fit the way wineries and small businesses across wine
+            country already operate.
+          </p>
+          <div class="actions">
+            <a href="contact.html" class="btn primary" data-book
+              >Book a free call
+              <svg
+                class="icon up"
+                width="20"
+                height="20"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.75"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <path d="M5 19 19 5M5 5h14v14" /></svg></a
+            ><a class="play-link" href="#workflows"
+              ><span
+                ><svg
+                  class="icon"
+                  width="18"
+                  height="18"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.8"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <path d="M12 3v18m-7-7 7 7 7-7" /></svg></span
+              >See how I work</a
+            >
+          </div>
+        </div>
+        <figure class="sculpture">
+          <div class="object">
+            <img src="assets/loop.webp" alt="" width="1300" height="1300" fetchpriority="high" />
+            <canvas
+              width="600"
+              height="600"
+              role="img"
+              aria-label="Orange kinetic sculpture. Drag or use the arrow keys to rotate."
+            ></canvas>
+          </div>
+          <div class="shape-controls">
+            <button type="button" class="circle previous" aria-label="Previous shape" title="Previous shape">
+              <svg
+                width="18"
+                height="18"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.7"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <path d="M21 12H3m7-7-7 7 7 7" />
+              </svg>
+            </button>
+            <button type="button" class="circle next" aria-label="Next shape" title="Next shape">
+              <svg
+                width="18"
+                height="18"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.7"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <path d="M3 12h18m-7-7 7 7-7 7" />
+              </svg>
+            </button>
+          </div>
 
-    /* ─── HERO LOAD ─── */
-    @keyframes heroIn {
-        from { opacity: 0; transform: translateY(10px); }
-        to   { opacity: 1; transform: translateY(0); }
-    }
-    .hero-badge   { animation: heroIn 0.45s var(--ease-expo) 0.05s both; }
-    .hero h1 .hl1 { animation: heroIn 0.6s var(--ease-expo) 0.15s both; }
-    .hero h1 .hl2 { animation: heroIn 0.6s var(--ease-expo) 0.32s both; }
-    .hero h1 .hl3 { animation: heroIn 0.6s var(--ease-expo) 0.49s both; }
-    .hero-sub     { animation: heroIn 0.55s var(--ease-expo) 0.62s both; }
-    .hero-actions { animation: heroIn 0.5s  var(--ease-expo) 0.74s both; }
-    .hero-card    { animation: heroIn 0.7s  var(--ease-expo) 0.5s both; }
-
-    /* ─── HERO ─── */
-    .hero {
-        position: relative;
-        overflow: hidden;
-        min-height: 100dvh;
-        display: flex; align-items: center;
-        padding: 8.5rem 0 5.5rem;
-        background: var(--hero-bg);
-    }
-    /* Ember glow — warm light from above */
-    .hero::before {
-        content: '';
-        position: absolute; inset: 0; pointer-events: none;
-        background:
-            radial-gradient(ellipse 75% 65% at 70% -8%,
-                oklch(38% 0.055 130 / 0.6) 0%,
-                transparent 65%),
-            radial-gradient(ellipse 45% 40% at 10% 95%,
-                oklch(30% 0.04 140 / 0.4) 0%,
-                transparent 60%);
-    }
-    .hero-inner {
-        position: relative; z-index: 1;
-        display: grid;
-        grid-template-columns: 1fr 420px;
-        gap: 5rem;
-        align-items: center;
-    }
-    .hero-badge {
-        display: inline-flex; align-items: center; gap: 0.5rem;
-        background: oklch(96% 0.010 105 / 0.07);
-        border: 1px solid oklch(96% 0.010 105 / 0.14);
-        border-radius: 100px;
-        padding: 0.3125rem 0.875rem;
-        font-size: 0.75rem; font-weight: 500; letter-spacing: -0.005em;
-        color: var(--text-light-mid);
-        margin-bottom: 2rem;
-        width: fit-content;
-    }
-    .badge-dot {
-        width: 6px; height: 6px; border-radius: 50%;
-        background: var(--ember); flex-shrink: 0;
-    }
-    .hero h1 {
-        font-family: var(--font-voice);
-        font-style: italic;
-        font-size: clamp(2.125rem, 3.9vw, 3.25rem);
-        font-weight: 500; letter-spacing: -0.02em; line-height: 1.18;
-        color: var(--text-light);
-        margin-bottom: 1.625rem;
-    }
-    .hero h1 span { display: block; }
-    .hero h1 .hl3 { color: var(--ember); }
-    .hero-sub {
-        font-family: var(--font-ui);
-        font-size: 1.0625rem; font-weight: 400; letter-spacing: -0.01em;
-        color: var(--text-light-mid); max-width: 470px;
-        line-height: 1.75;
-    }
-    .hero-sub strong { color: var(--text-light); font-weight: 600; }
-    .hero-actions {
-        display: flex; align-items: center; gap: 1.25rem;
-        flex-wrap: wrap; margin-top: 2.25rem;
-    }
-    .hero-note {
-        font-size: 0.8125rem; color: var(--text-light-soft);
-        letter-spacing: -0.005em;
-    }
-    .hero-card { justify-self: end; width: 100%; max-width: 420px; }
-
-    /* ─── A WEEK WITH YOUR TEAMMATE ─── */
-    .week-section {
-        background: var(--surface);
-        padding: 7rem 0;
-        overflow: hidden;
-    }
-    .week-head {
-        max-width: 560px; margin: 0 auto 2.5rem;
-        text-align: center;
-    }
-    .week-head h2 { margin-bottom: 0.875rem; }
-    .week-head p {
-        font-size: 1rem; color: var(--ink-soft); line-height: 1.7;
-        letter-spacing: -0.005em;
-    }
-    .week-demo-wrap { display: flex; justify-content: center; position: relative; }
-    .week-demo-wrap::before, .week-demo-wrap::after {
-        content: '';
-        position: absolute; z-index: -1; border-radius: 50%;
-        filter: blur(70px); pointer-events: none;
-    }
-    .week-demo-wrap::before {
-        width: 340px; height: 280px; top: -8%; left: 22%;
-        background: oklch(80% 0.10 150 / 0.18);
-    }
-    .week-demo-wrap::after {
-        width: 300px; height: 260px; bottom: -10%; right: 24%;
-        background: oklch(88% 0.07 95 / 0.2);
-    }
-
-    /* ─── TEAMMATE RECORD (the evolved Mission Control) ─── */
-    .mc-section {
-        position: relative; overflow: hidden;
-        background: var(--dark);
-        padding: 7rem 0;
-        border-top: 1px solid var(--rule-dark);
-    }
-    .mc-section::before {
-        content: '';
-        position: absolute; inset: 0; pointer-events: none;
-        background: radial-gradient(ellipse 55% 60% at 80% 8%,
-            oklch(37% 0.055 132 / 0.5) 0%, transparent 65%);
-    }
-    .mc-inner { position: relative; z-index: 1; }
-    .mc-head { max-width: 560px; margin-bottom: 3rem; }
-    .mc-label {
-        font-size: 0.6875rem; font-weight: 600; letter-spacing: 0.1em;
-        text-transform: uppercase; color: var(--ember);
-        display: block; margin-bottom: 1rem;
-    }
-    .mc-head h2 {
-        color: var(--text-light);
-        font-size: clamp(1.875rem, 3.25vw, 2.5rem);
-        letter-spacing: -0.045em; line-height: 1.1;
-        margin-bottom: 0.875rem;
-    }
-    .mc-head p {
-        font-size: 1rem; color: var(--text-light-mid); line-height: 1.75;
-        letter-spacing: -0.005em;
-    }
-    .mc-head p strong { color: var(--text-light); font-weight: 600; }
-    .mc-note {
-        margin-top: 1.5rem;
-        font-size: 0.875rem; color: var(--text-light-soft);
-        letter-spacing: -0.005em; text-align: center;
-    }
-    .mc-note strong { color: var(--text-light-mid); font-weight: 600; }
-
-    /* ─── THE DIFFERENCE ─── */
-    .positioning-section {
-        background: var(--dark);
-        padding: 0 0 6.5rem;
-    }
-    .pos-head { max-width: 560px; margin-bottom: 3.5rem; }
-    .pos-head h2 {
-        font-size: clamp(1.875rem, 3.25vw, 2.5rem);
-        color: var(--text-light); letter-spacing: -0.045em; line-height: 1.1;
-        margin-bottom: 0.875rem;
-    }
-    .pos-head h2 span { color: var(--ember); }
-    .pos-head p {
-        font-size: 1rem; color: var(--text-light-mid); line-height: 1.75;
-        letter-spacing: -0.005em;
-    }
-    .diff-table {
-        border: 1px solid var(--rule-dark);
-        border-radius: 16px;
-        overflow: hidden;
-        background: oklch(96% 0.010 105 / 0.02);
-    }
-    .diff-row {
-        display: grid;
-        grid-template-columns: 1fr 2.5rem 1fr;
-        align-items: center;
-        gap: 1rem;
-        padding: 1.375rem 2rem;
-        border-bottom: 1px solid var(--rule-dark);
-    }
-    .diff-row:last-child { border-bottom: none; }
-    .diff-row--head {
-        padding: 1rem 2rem;
-        background: oklch(96% 0.010 105 / 0.03);
-    }
-    .diff-row--head span {
-        font-size: 0.6875rem; font-weight: 600; letter-spacing: 0.07em;
-        text-transform: uppercase; color: var(--text-light-soft);
-    }
-    .diff-row--head span:last-child { color: var(--ember); }
-    .diff-them {
-        font-size: 0.9375rem; line-height: 1.55; letter-spacing: -0.005em;
-        color: var(--text-light-soft);
-    }
-    .diff-arrow {
-        color: var(--ember);
-        font-size: 0.9375rem; text-align: center;
-        opacity: 0.7;
-    }
-    .diff-me {
-        font-size: 0.9375rem; font-weight: 600; line-height: 1.55;
-        letter-spacing: -0.01em; color: var(--text-light);
-    }
-    @media (max-width: 768px) {
-        .diff-row { grid-template-columns: 1fr; gap: 0.375rem; padding: 1.25rem 1.5rem; }
-        .diff-arrow { display: none; }
-        .diff-them { font-size: 0.875rem; }
-        .diff-row--head { display: none; }
-        .diff-me::before { content: '→ '; color: var(--ember); }
-    }
-
-    /* ─── PROCESS ─── */
-    .process-section {
-        background: var(--surface-alt);
-        padding: 7rem 0;
-    }
-    .process-head { max-width: 520px; margin-bottom: 4rem; }
-    .process-head h2 { margin-bottom: 0.75rem; }
-    .process-head p {
-        font-size: 0.9375rem; color: var(--ink-soft); line-height: 1.7; letter-spacing: -0.005em;
-    }
-    .process-steps {
-        display: grid; grid-template-columns: repeat(4, 1fr); gap: 1px;
-        background: var(--rule);
-        border: 1px solid var(--rule);
-        border-radius: 16px; overflow: hidden;
-    }
-    .process-step {
-        background: var(--surface);
-        padding: 2rem 1.75rem;
-        transition: background 0.2s;
-    }
-    .process-step:hover { background: var(--surface-warm); }
-    .ps-phase {
-        font-size: 0.6875rem; font-weight: 600; letter-spacing: 0.07em;
-        text-transform: uppercase; color: var(--accent);
-        margin-bottom: 0.75rem; display: block;
-    }
-    .ps-title {
-        font-size: 1.0625rem; font-weight: 600; letter-spacing: -0.025em;
-        color: var(--ink); line-height: 1.3; margin-bottom: 0.625rem;
-    }
-    .ps-desc {
-        font-size: 0.875rem; color: var(--ink-soft); line-height: 1.65; letter-spacing: -0.005em;
-    }
-
-    /* ─── FINAL CTA ─── */
-    .final-cta {
-        position: relative; overflow: hidden;
-        background: var(--hero-bg);
-        padding: 8rem 0; text-align: center;
-    }
-    .final-cta::before {
-        content: '';
-        position: absolute; inset: 0; pointer-events: none;
-        background: radial-gradient(ellipse 60% 70% at 50% 0%,
-            oklch(38% 0.055 130 / 0.55) 0%, transparent 65%);
-    }
-    .final-cta-inner { position: relative; z-index: 1; }
-    .final-cta h2 {
-        color: var(--text-light);
-        font-size: clamp(2rem, 4vw, 3rem);
-        letter-spacing: -0.05em; line-height: 1.05;
-        margin-bottom: 1.25rem;
-    }
-    .final-cta h2 span { color: var(--ember); }
-    .final-cta-sub {
-        font-size: 1.0625rem; font-weight: 400; letter-spacing: -0.01em;
-        color: var(--text-light-mid); max-width: 500px;
-        margin: 0 auto 2.5rem; line-height: 1.75;
-    }
-    .final-cta-note {
-        margin-top: 1.25rem; font-size: 0.875rem;
-        color: var(--text-light-soft); letter-spacing: -0.005em;
-    }
-    .final-cta-note a {
-        color: var(--text-light-soft); text-decoration: none;
-        border-bottom: 1px solid var(--rule-dark);
-        transition: color 0.15s, border-color 0.15s;
-    }
-    .final-cta-note a:hover { color: var(--text-light-mid); border-color: var(--text-light-mid); }
-
-    /* ─── RESPONSIVE ─── */
-    @media (max-width: 1024px) {
-        .hero-inner { grid-template-columns: 1fr; gap: 3rem; }
-        .hero-card { justify-self: start; }
-        .process-steps { grid-template-columns: 1fr 1fr; }
-    }
-    @media (max-width: 768px) {
-        .hero { padding: 7rem 0 4rem; min-height: auto; }
-        .hero h1 { font-size: clamp(1.875rem, 7.5vw, 2.5rem); }
-        .hero-actions { flex-direction: column; align-items: flex-start; gap: 1rem; }
-        .hero-actions .btn-primary { width: 100%; justify-content: center; }
-        .process-steps { grid-template-columns: 1fr; }
-        .week-section, .process-section, .mc-section, .trust-section, .logo-wall-section { padding: 5rem 0; }
-        .positioning-section { padding: 0 0 5rem; }
-        .final-cta { padding: 5rem 0; }
-        .marquee-section { padding: 3.5rem 0 4rem; }
-    }
-    @media (max-width: 480px) {
-        .hero-card { max-width: 100%; }
-    }
-    </style>
-</head>
-<body>
-
-<!-- NAV -->
-<nav id="nav" class="over-dark">
-    <a href="index.html" class="logo">Applied AI Agent</a>
-    <ul class="nav-links">
-        <li><a href="#week">What It Does</a></li>
-        <li><a href="#process">How It Works</a></li>
-        <li><a href="work.html">Use Cases</a></li>
-        <li><a href="contact.html">Contact</a></li>
-    </ul>
-    <button onclick="openModal()" class="btn-nav">Free Assessment</button>
-    <button class="hamburger" id="hamburger" aria-label="Menu">
-        <span></span><span></span><span></span>
-    </button>
-</nav>
-
-<div class="mobile-menu" id="mobileMenu">
-    <ul>
-        <li><a href="#week">What It Does</a></li>
-        <li><a href="#process">How It Works</a></li>
-        <li><a href="work.html">Use Cases</a></li>
-        <li><a href="contact.html">Contact</a></li>
-    </ul>
-    <button onclick="closeMobileMenu(); setTimeout(openModal, 350);" class="mobile-menu-cta">Schedule a Free Assessment</button>
-</div>
-
-<!-- DEMO MODAL -->
-<div id="demoModal" class="modal-overlay">
-    <div class="modal-backdrop" onclick="closeModal()"></div>
-    <div class="modal-card">
-        <button class="modal-close" onclick="closeModal()">×</button>
-        <p class="modal-header-label">Free 15-Minute Assessment</p>
-        <h3 class="modal-title">Tell me about your <em>operation.</em></h3>
-        <p class="modal-sub">I'll learn your workflows, identify the highest-impact opportunity, and tell you exactly what I'd build. No pitch. No pressure.</p>
-        <form id="modalForm">
-            <input type="hidden" name="_replyto" value="jake@appliedaiagent.ai">
-            <input type="hidden" name="_subject" value="New assessment request — Applied AI Agent">
-            <div class="form-row">
-                <div class="form-group">
-                    <label>First Name</label>
-                    <input type="text" name="first_name" placeholder="First name" autocomplete="given-name">
-                </div>
-                <div class="form-group">
-                    <label>Last Name</label>
-                    <input type="text" name="last_name" placeholder="Last name" autocomplete="family-name">
-                </div>
-            </div>
-            <div class="form-group">
-                <label>Business Email</label>
-                <input type="email" name="email" placeholder="you@yourbusiness.com" autocomplete="email" required>
-            </div>
-            <div class="form-group">
-                <label>Business Name</label>
-                <input type="text" name="business" placeholder="Your Business" autocomplete="organization">
-            </div>
-            <div class="form-group">
-                <label>Industry</label>
-                <select name="industry">
-                    <option value="" disabled selected>Select your industry</option>
-                    <option>Winery / Tasting Room</option>
-                    <option>Wine Tour Operator</option>
-                    <option>Vineyard / Estate</option>
-                    <option>Hospitality / Hotel</option>
-                    <option>Restaurant / Bar</option>
-                    <option>Home Services</option>
-                    <option>Real Estate</option>
-                    <option>Legal / Professional Services</option>
-                    <option>Other</option>
-                </select>
-            </div>
-            <div class="form-group" style="margin-bottom:1.25rem;">
-                <label>What's eating your time right now?</label>
-                <textarea name="message" placeholder="Follow-ups, bookings, scheduling — tell me what you wish you didn't have to deal with..." rows="3"></textarea>
-            </div>
-            <button type="button" class="btn-submit" onclick="submitModal()">Schedule My Free Assessment</button>
+          <button type="button" class="circle motion" aria-label="Pause rotation">
+            <svg
+              class="icon pause"
+              width="16"
+              height="16"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.75"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <path d="M8.5 5.5v13m7-13v13" stroke-width="3" /></svg
+            ><svg
+              class="icon play"
+              width="18"
+              height="18"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.75"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <path
+                d="M7 4.8c0-.9.8-1.4 1.6-.95l12 7.2a1.1 1.1 0 0 1 0 1.9l-12 7.2c-.8.45-1.6-.05-1.6-.95z"
+                fill="currentColor"
+                stroke="none"
+              />
+            </svg>
+          </button>
+          <figcaption class="label">
+            <svg
+              class="icon"
+              width="21"
+              height="21"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.75"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <path
+                d="M14 6.7c4.8.5 8 2 8 4.4 0 2.8-4.6 4.8-10 4.8S2 14 2 11.1c0-2 2.7-3.6 6.8-4.3M6 4l3 2.7L6.5 10"
+              />
+            </svg>
+            Drag to rotate
+          </figcaption>
+        </figure>
+      </section>
+      <section class="integrations" id="integrations" aria-label="Integrations">
+        <div class="wrap tool-band">
+          <p class="label">Works with the tools <br />you already use</p>
+          <div class="tool-row">
+            <span class="tool slack"
+              ><img src="assets/logos/slack.svg" alt="" width="30" height="30" />slack</span
+            ><span class="tool stripe">stripe</span
+            ><span class="tool notion"
+              ><img src="assets/logos/notion.svg" alt="" width="30" height="30" />Notion</span
+            ><span class="tool hubspot"
+              ><img src="assets/logos/hubspot.svg" alt="" width="30" height="30" />HubSpot</span
+            ><span class="tool shopify"
+              ><img src="assets/logos/shopify.svg" alt="" width="30" height="30" />shopify</span
+            ><span class="tool gmail"
+              ><img src="assets/logos/gmail.svg" alt="" width="30" height="30" />Gmail</span
+            >
+          </div>
+        </div>
+      </section>
+      <section class="wrap two-col approach" id="workflows" aria-labelledby="approach-title">
+        <div class="approach-intro">
+          <p class="label eyebrow"><span></span>My approach</p>
+          <h2 id="approach-title">
+            Built around<br /><em>how you work<span class="period">.</span></em>
+          </h2>
+          <p class="explainer">
+            Before I build anything, I sit down with your team to learn how the work gets done, including the
+            judgment calls and unwritten rules.
+          </p>
+          <a class="text-link" data-book href="contact.html">
+            Talk through your workflow
+            <svg
+              class="icon up"
+              width="18"
+              height="18"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.75"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <path d="M5 19 19 5M5 5h14v14" />
+            </svg>
+          </a>
+        </div>
+        <div class="process">
+          <canvas class="weave" aria-hidden="true" width="1200" height="380" hidden></canvas>
+          <ol class="steps" role="list">
+            <li>
+              <h3>Map your workflow</h3>
+              <p>
+                You walk me through a recent job. I map who does what, which tools they use, and where time
+                gets lost.
+              </p>
+            </li>
+            <li>
+              <h3>Design the system together</h3>
+              <p>We decide what AI can take off your plate and which decisions stay with your team.</p>
+            </li>
+            <li>
+              <h3>Test it on real work</h3>
+              <p>
+                I build the system into the tools you already use. Your team tries it out, and we adjust what
+                doesn’t fit.
+              </p>
+            </li>
+          </ol>
+        </div>
+      </section>
+      <section id="about" class="about">
+        <div class="wrap two-col">
+          <div>
+            <p class="label eyebrow"><span></span>Sonoma, California</p>
+            <h2>
+              Hi, I’m <em>Jake<span class="period">.</span></em>
+            </h2>
+          </div>
+          <div class="bio">
+            <p>
+              I spent ten years making wine. I know how hard it is to get back to a customer when you’re in
+              the middle of harvest.
+            </p>
+            <p>
+              Now I help small businesses in Sonoma and across wine country get that time back. I connect the
+              tools you already use, build the workflow around your team, and keep it running.
+            </p>
+          </div>
+        </div>
+        <div class="landscape" aria-hidden="true">
+          <span class="sun"></span
+          ><img class="ridges" src="assets/ridges.svg" alt="" width="1600" height="380" />
+          <img class="hills" src="assets/hills.svg" alt="" width="1600" height="380" />
+          <img class="vines" src="assets/vines.svg" alt="" width="1600" height="380" />
+        </div>
+      </section>
+      <section class="closing">
+        <div class="wrap">
+          <h2>
+            Let’s talk <em>it through<span class="period">.</span></em>
+          </h2>
+          <p class="lede">
+            In a free 15-minute call, we’ll look at one task that slows you down and find a simpler way to do
+            it.
+          </p>
+          <a href="contact.html" class="btn primary" data-book
+            >Book a free call
+            <svg
+              class="icon up"
+              width="20"
+              height="20"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.75"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <path d="M5 19 19 5M5 5h14v14" /></svg
+          ></a>
+        </div>
+      </section>
+    </main>
+    <footer>
+      <div class="wrap">
+        <div class="foot-top">
+          <a href="index.html" class="brand"
+            ><img src="assets/mark.svg" alt="" width="38" height="38" />Applied AI Agent</a
+          >
+          <nav aria-label="Footer">
+            <a href="#workflows">My approach</a><a href="#about">About Jake</a
+            ><a href="contact.html">Contact</a>
+          </nav>
+          <a href="#top" class="back-top" aria-label="Back to top"
+            ><svg
+              class="icon"
+              width="20"
+              height="20"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.75"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <path d="M12 21V3m-7 7 7-7 7 7" /></svg
+          ></a>
+        </div>
+        <div class="foot-bottom">
+          <span>© 2026 Applied AI Agent</span
+          ><a href="mailto:jake@appliedaiagent.ai">jake@appliedaiagent.ai</a
+          ><span>Sonoma, CA &nbsp; <time class="clock"></time></span>
+        </div>
+      </div>
+    </footer>
+    <dialog id="demoModal" aria-labelledby="dialogTitle">
+      <div class="dialog-inner">
+        <button type="button" class="circle close" data-close aria-label="Close">
+          <svg
+            class="icon"
+            width="20"
+            height="20"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.75"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+          >
+            <path d="m5 5 14 14M5 19 19 5" />
+          </svg>
+        </button>
+        <h2 id="dialogTitle">
+          Let’s <em>talk<span class="period">.</span></em>
+        </h2>
+        <p class="form-copy">
+          I’ll email you to set up a free 15-minute call. We’ll talk through what’s slowing you down and where
+          to start.
+        </p>
+        <form id="modalForm" class="inquiry" action="https://formspree.io/f/xlgkepla" method="post">
+          <input type="hidden" name="_subject" value="New meeting request — Applied AI Agent" />
+          <label for="modal-name"
+            >Your name<input
+              id="modal-name"
+              name="name"
+              autocomplete="name"
+              required
+              maxlength="120"
+              pattern=".*\S.*"
+          /></label>
+          <label for="modal-email"
+            >Email address<input
+              id="modal-email"
+              type="email"
+              name="email"
+              required
+              autocomplete="email"
+              maxlength="254"
+          /></label>
+          <label for="modal-message"
+            >What would you like to improve? <span>(optional)</span>
+            <textarea
+              id="modal-message"
+              name="message"
+              rows="3"
+              maxlength="3000"
+              placeholder="Tell me about a step that slows your team down…"
+            ></textarea>
+          </label>
+          <p class="form-error" role="alert" hidden>
+            Something went wrong. Please try again or email
+            <a href="mailto:jake@appliedaiagent.ai">jake@appliedaiagent.ai</a>.
+          </p>
+          <button type="submit" class="btn primary">
+            <span>Request a meeting</span
+            ><svg
+              class="icon up"
+              width="20"
+              height="20"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.75"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <path d="M5 19 19 5M5 5h14v14" />
+            </svg>
+          </button>
         </form>
-        <div class="modal-success" id="modalSuccess">
-            <p class="modal-title" style="text-align:center;">Message received.</p>
-            <p class="modal-sub" style="text-align:center;margin-bottom:0;">Jake will be in touch within a few hours.</p>
+        <div id="modalSuccess" class="success" hidden tabindex="-1" role="status">
+          <span
+            ><svg
+              class="icon"
+              width="20"
+              height="20"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.75"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <path d="m5 12 5 5L20 7" /></svg
+          ></span>
+          <h3>Thanks for reaching out.</h3>
+          <p>I’ll email you to find a time for our call.</p>
+          <button type="button" class="btn dark small" data-close>Done</button>
         </div>
-    </div>
-</div>
-
-<button class="float-btn" id="floatBtn" onclick="openModal()">Free Assessment</button>
-
-<!-- ══════════════════════════════ HERO ══════════════════════════════ -->
-<section class="hero" id="home">
-    <div class="container">
-        <div class="hero-inner">
-
-            <!-- Left: the teammate introduces itself -->
-            <div>
-                <div class="hero-badge">
-                    <span class="badge-dot"></span>
-                    Now hiring: works nights, never quits, asks first
-                </div>
-                <h1>
-                    <span class="hl1">I work while you're closed.</span>
-                    <span class="hl2">I catch what slips.</span>
-                    <span class="hl3">I ask before anything goes out.</span>
-                </h1>
-                <p class="hero-sub">The hire you couldn't make: an AI teammate that runs your busywork every hour of every day, and texts you before anything that matters moves. <strong>I'm Jake — I build it, wire it into the tools you already use, and stay responsible for it.</strong></p>
-                <div class="hero-actions">
-                    <button onclick="openModal()" class="btn-primary">Get your free 15-minute assessment</button>
-                    <span class="hero-note">See it running before you pay.</span>
-                </div>
-            </div>
-
-            <!-- Right: it texts you. You decide. -->
-            <div class="hero-card">
-                <div class="sms-card" aria-label="Example: your teammate texts you for approval before sending an invoice reminder">
-                    <div class="sms-head">
-                        <span class="sms-avatar" aria-hidden="true">a</span>
-                        <span class="sms-id">
-                            <span class="sms-name">Your Teammate</span>
-                            <span class="sms-sub">via Applied AI Agent</span>
-                        </span>
-                        <span class="sms-status"><span class="df-live-dot"></span>ON DUTY</span>
-                    </div>
-                    <div class="sms-thread">
-                        <span class="sms-day">Tuesday 4:42 PM</span>
-                        <div class="sms-typing t1" aria-hidden="true"><span></span><span></span><span></span></div>
-                        <div class="sms-msg sms-msg--them m1">
-                            <div class="sms-bubble voice">Heads-up — the Marshall invoice is 45 days out. I drafted a firm-but-friendly nudge.</div>
-                        </div>
-                        <div class="sms-msg sms-msg--them m2">
-                            <div class="sms-bubble">
-                                Send it?
-                                <span class="sms-pills">
-                                    <span class="df-pill df-pill--yes">Yes</span>
-                                    <span class="df-pill">Edit</span>
-                                    <span class="df-pill">No</span>
-                                </span>
-                            </div>
-                        </div>
-                        <div class="sms-msg sms-msg--me m3">
-                            <div class="sms-bubble">Yes</div>
-                        </div>
-                        <span class="sms-receipt">Delivered</span>
-                        <div class="sms-typing t2" aria-hidden="true"><span></span><span></span><span></span></div>
-                        <div class="sms-msg sms-msg--them m4">
-                            <div class="sms-bubble voice">Sent. If it's quiet by Friday, I'll follow up.</div>
-                        </div>
-                    </div>
-                    <div class="sms-foot">
-                        <span>Every action logged</span>
-                        <span>Nothing sent without you</span>
-                    </div>
-                </div>
-            </div>
-
-        </div>
-    </div>
-</section>
-
-<!-- ══════════════════════════════ CAPABILITY MARQUEE ══════════════════════════════ -->
-<section class="marquee-section" aria-label="What your teammate handles">
-    <div class="marquee-head fade">
-        <p>Who answers your phone at 11 PM? It does — and that's just Tuesday</p>
-    </div>
-    <div class="marquee" aria-hidden="true">
-        <div class="marquee-track">
-            <span class="cap-chip">Confirm bookings while you sleep</span>
-            <span class="cap-chip cap-chip--ask">Draft the follow-up — wait for your yes</span>
-            <span class="cap-chip">Chase overdue invoices</span>
-            <span class="cap-chip">Answer the 11 PM inquiry in 90 seconds</span>
-            <span class="cap-chip cap-chip--ask">Ask before anything touches money</span>
-            <span class="cap-chip">Fill tomorrow's empty slot from the waitlist</span>
-            <span class="cap-chip">Confirm bookings while you sleep</span>
-            <span class="cap-chip cap-chip--ask">Draft the follow-up — wait for your yes</span>
-            <span class="cap-chip">Chase overdue invoices</span>
-            <span class="cap-chip">Answer the 11 PM inquiry in 90 seconds</span>
-            <span class="cap-chip cap-chip--ask">Ask before anything touches money</span>
-            <span class="cap-chip">Fill tomorrow's empty slot from the waitlist</span>
-        </div>
-    </div>
-    <div class="marquee marquee--reverse" aria-hidden="true">
-        <div class="marquee-track">
-            <span class="cap-chip">Weekly briefing in your inbox</span>
-            <span class="cap-chip">Onboard a new client end to end</span>
-            <span class="cap-chip cap-chip--ask">Flag anything unusual — then wait</span>
-            <span class="cap-chip">Request the missing document</span>
-            <span class="cap-chip">Queue the review request at the right moment</span>
-            <span class="cap-chip">Reschedule without phone tag</span>
-            <span class="cap-chip">Weekly briefing in your inbox</span>
-            <span class="cap-chip">Onboard a new client end to end</span>
-            <span class="cap-chip cap-chip--ask">Flag anything unusual — then wait</span>
-            <span class="cap-chip">Request the missing document</span>
-            <span class="cap-chip">Queue the review request at the right moment</span>
-            <span class="cap-chip">Reschedule without phone tag</span>
-        </div>
-    </div>
-</section>
-
-<!-- ══════════════════════════════ A WEEK WITH YOUR TEAMMATE ══════════════════════════════ -->
-<section class="week-section" id="week">
-    <div class="container">
-        <div class="week-head fade">
-            <h2>A week with your teammate.</h2>
-            <p>Pick a business like yours. Watch a real week play out — the background work, and the moment it checks with you first.</p>
-        </div>
-
-        <div class="scenario-tabs fade" id="scenario-tabs">
-            <button class="demo-chip active" data-script="week-winery">Winery &amp; tasting room</button>
-            <button class="demo-chip" data-script="week-home-services">Home services</button>
-            <button class="demo-chip" data-script="week-real-estate">Real estate</button>
-            <button class="demo-chip" data-script="week-professional">Professional services</button>
-        </div>
-
-        <div class="week-demo-wrap fade">
-            <div id="week-demo" aria-label="A week of the teammate's work for the selected business"></div>
-        </div>
-    </div>
-</section>
-
-<!-- ══════════════════════════════ INTEGRATIONS ══════════════════════════════ -->
-<section class="logo-wall-section" id="integrations">
-    <div class="container">
-        <div class="logo-wall-head fade">
-            <h2>Works with the tools you already run on.</h2>
-            <p>Your teammate plugs into your existing stack — your books, your calendar, your inbox, your point of sale. You switch nothing.</p>
-        </div>
-        <div class="logo-wall fade">
-            <div class="logo-tile"><img src="assets/logos/quickbooks.svg" alt="QuickBooks logo" loading="lazy" onerror="this.style.display='none'"><span>QuickBooks</span></div>
-            <div class="logo-tile"><img src="assets/logos/square.svg" alt="Square logo" loading="lazy" onerror="this.style.display='none'"><span>Square</span></div>
-            <div class="logo-tile"><img src="assets/logos/stripe.svg" alt="Stripe logo" loading="lazy" onerror="this.style.display='none'"><span>Stripe</span></div>
-            <div class="logo-tile"><img src="assets/logos/gmail.svg" alt="Gmail logo" loading="lazy" onerror="this.style.display='none'"><span>Gmail</span></div>
-            <div class="logo-tile"><img src="assets/logos/googlecalendar.svg" alt="Google Calendar logo" loading="lazy" onerror="this.style.display='none'"><span>Google Calendar</span></div>
-            <div class="logo-tile"><img src="assets/logos/slack.svg" alt="Slack logo" loading="lazy" onerror="this.style.display='none'"><span>Slack</span></div>
-            <div class="logo-tile"><img src="assets/logos/hubspot.svg" alt="HubSpot logo" loading="lazy" onerror="this.style.display='none'"><span>HubSpot</span></div>
-            <div class="logo-tile"><img src="assets/logos/shopify.svg" alt="Shopify logo" loading="lazy" onerror="this.style.display='none'"><span>Shopify</span></div>
-            <div class="logo-tile"><img src="assets/logos/calendly.svg" alt="Calendly logo" loading="lazy" onerror="this.style.display='none'"><span>Calendly</span></div>
-            <div class="logo-tile"><img src="assets/logos/outlook.svg" alt="Microsoft Outlook logo" loading="lazy" onerror="this.style.display='none'"><span>Outlook</span></div>
-            <div class="logo-tile"><img src="assets/logos/notion.svg" alt="Notion logo" loading="lazy" onerror="this.style.display='none'"><span>Notion</span></div>
-            <div class="logo-tile logo-tile--more"><span>+ the rest of<br>your stack</span></div>
-        </div>
-    </div>
-</section>
-
-<!-- ══════════════════════════════ TEAMMATE RECORD ══════════════════════════════ -->
-<section class="mc-section" id="dashboard">
-    <div class="container">
-        <div class="mc-inner">
-            <div class="mc-head fade">
-                <span class="mc-label">The Record</span>
-                <h2>What your teammate did this week.</h2>
-                <p>A plain-English record of everything it handled — and what it's waiting on you to approve. <strong>You're as involved as you want to be.</strong></p>
-            </div>
-
-            <div class="mc-dash fade" id="mc-dash">
-                <div class="mc-bar">
-                    <div class="mc-bar-dots">
-                        <span class="mc-bar-dot"></span><span class="mc-bar-dot"></span><span class="mc-bar-dot"></span>
-                    </div>
-                    <span class="mc-bar-title">Your Teammate — This Week</span>
-                    <span class="mc-bar-live"><span class="df-live-dot"></span>ON DUTY</span>
-                </div>
-
-                <div class="mc-metrics">
-                    <div class="mc-metric">
-                        <span class="mc-metric-val" data-mc-count="214">0</span>
-                        <span class="mc-metric-label">Things handled</span>
-                        <span class="mc-metric-delta">quietly, in the background</span>
-                    </div>
-                    <div class="mc-metric">
-                        <span class="mc-metric-val" data-mc-count="11">0</span>
-                        <span class="mc-metric-label">Hours back to you</span>
-                        <span class="mc-metric-delta">this week alone</span>
-                    </div>
-                    <div class="mc-metric">
-                        <span class="mc-metric-val" data-mc-count="2">0</span>
-                        <span class="mc-metric-label">Waiting on your yes</span>
-                        <span class="mc-metric-delta">see below</span>
-                    </div>
-                    <div class="mc-metric">
-                        <span class="mc-metric-val" data-mc-count="0">0</span>
-                        <span class="mc-metric-label">Sent without asking</span>
-                        <span class="mc-metric-delta">always zero</span>
-                    </div>
-                </div>
-
-                <div class="mc-body">
-                    <div class="mc-chart">
-                        <span class="mc-panel-title">Done this week</span>
-                        <div class="mc-rows">
-                            <div class="mc-row"><span class="mc-row-dot"></span>Confirmed 31 bookings, sent every reminder<span class="mc-row-time">Mon–Fri</span></div>
-                            <div class="mc-row"><span class="mc-row-dot"></span>Answered 64 customer questions<span class="mc-row-time">avg 90 sec</span></div>
-                            <div class="mc-row"><span class="mc-row-dot"></span>Collected 2 overdue invoices — with your OK<span class="mc-row-time">$3,840</span></div>
-                            <div class="mc-row"><span class="mc-row-dot"></span>Weekly briefing delivered<span class="mc-row-time">Mon 6 AM</span></div>
-                        </div>
-                    </div>
-                    <div class="mc-activity">
-                        <span class="mc-panel-title">Work handled, week over week</span>
-                        <svg class="mc-spark" viewBox="0 0 480 140" preserveAspectRatio="none" aria-hidden="true">
-                            <defs>
-                                <linearGradient id="sparkGrad" x1="0" y1="0" x2="0" y2="1">
-                                    <stop offset="0%" stop-color="oklch(68% 0.13 150)" stop-opacity="0.35"/>
-                                    <stop offset="100%" stop-color="oklch(68% 0.13 150)" stop-opacity="0"/>
-                                </linearGradient>
-                            </defs>
-                            <path class="spark-fill" fill="url(#sparkGrad)" stroke="none"
-                                d="M0,118 L40,108 L80,112 L120,96 L160,100 L200,82 L240,88 L280,64 L320,70 L360,46 L400,52 L440,28 L480,18 L480,140 L0,140 Z"/>
-                            <path class="spark-line" pathLength="1"
-                                d="M0,118 L40,108 L80,112 L120,96 L160,100 L200,82 L240,88 L280,64 L320,70 L360,46 L400,52 L440,28 L480,18"/>
-                        </svg>
-                        <div class="mc-chart-foot"><span>12 weeks ago</span><span>now</span></div>
-                    </div>
-                </div>
-
-                <div class="mc-pending">
-                    <div class="mc-pending-head">
-                        <span class="mc-pending-dot"></span>
-                        Pending your approval
-                    </div>
-                    <div class="mc-pending-item">
-                        <span class="mc-pending-text"><span class="voice">"The Garcia deposit refund is ready — $250. Want me to process it?"</span></span>
-                        <span class="mc-pending-actions">
-                            <span class="df-pill df-pill--yes">Yes</span>
-                            <span class="df-pill">Hold</span>
-                        </span>
-                    </div>
-                    <div class="mc-pending-item">
-                        <span class="mc-pending-text"><span class="voice">"Two regulars haven't booked in 6 weeks. I drafted a personal note to each. Send them?"</span></span>
-                        <span class="mc-pending-actions">
-                            <span class="df-pill df-pill--yes">Yes</span>
-                            <span class="df-pill">Edit</span>
-                        </span>
-                    </div>
-                </div>
-            </div>
-
-            <p class="mc-note fade">Built custom for each business, run by me month to month — <strong>you check the record, I keep it running.</strong></p>
-        </div>
-    </div>
-</section>
-
-<!-- ══════════════════════════════ POSITIONING ══════════════════════════════ -->
-<section class="positioning-section">
-    <div class="container">
-        <div class="pos-head fade">
-            <h2>You've been pitched AI before.<br><span>Here's what's different.</span></h2>
-            <p>Service businesses get two flavors of AI pitch: a consultant with a strategy deck, or a platform with a login and a help center. I'm the third option.</p>
-        </div>
-        <div class="diff-table fade">
-            <div class="diff-row diff-row--head">
-                <span>The usual pitch</span>
-                <span></span>
-                <span>Working with me</span>
-            </div>
-            <div class="diff-row">
-                <span class="diff-them">A 40-page strategy deck and an invoice</span>
-                <span class="diff-arrow">→</span>
-                <span class="diff-me">A teammate already doing the work on day one</span>
-            </div>
-            <div class="diff-row">
-                <span class="diff-them">A platform login and a help center</span>
-                <span class="diff-arrow">→</span>
-                <span class="diff-me">It runs your tools — you don't run it</span>
-            </div>
-            <div class="diff-row">
-                <span class="diff-them">A handoff the day it launches</span>
-                <span class="diff-arrow">→</span>
-                <span class="diff-me">A builder who stays, month after month</span>
-            </div>
-            <div class="diff-row">
-                <span class="diff-them">A support ticket queue</span>
-                <span class="diff-arrow">→</span>
-                <span class="diff-me">My cell number</span>
-            </div>
-        </div>
-    </div>
-</section>
-
-<!-- ══════════════════════════════ TRUST ══════════════════════════════ -->
-<section class="trust-section" id="trust">
-    <div class="container">
-        <div class="trust-head fade">
-            <h2>Why owners trust it.</h2>
-            <p>It's a sharp employee, not a loose cannon. Three rules it never breaks.</p>
-        </div>
-        <div class="trust-grid">
-            <div class="trust-card fade">
-                <h3>It asks first.</h3>
-                <p>Anything that touches money or goes to a customer waits for your yes. You saw it in the demo — that's not a feature, it's the rule.</p>
-            </div>
-            <div class="trust-card fade">
-                <h3>Everything's on the record.</h3>
-                <p>Every action is logged in plain English. You can read exactly what it did and why — any time, going back as far as you want.</p>
-            </div>
-            <div class="trust-card fade">
-                <h3>A human stays responsible.</h3>
-                <p>I built it, I watch it, and I answer for it. When something needs judgment, it comes to you or it comes to me — never neither.</p>
-            </div>
-        </div>
-    </div>
-</section>
-
-<!-- ══════════════════════════════ PROCESS ══════════════════════════════ -->
-<section class="process-section" id="process">
-    <div class="container">
-        <div class="process-head fade">
-            <h2>How your teammate shows up.</h2>
-            <p>No discovery phases, no statements of work. Four steps, and the first one costs you fifteen minutes.</p>
-        </div>
-        <div class="process-steps fade">
-            <div class="process-step">
-                <span class="ps-phase">Step 1</span>
-                <p class="ps-title">I learn your business</p>
-                <p class="ps-desc">A 15-minute call and a look at how work actually flows. I tell you exactly what your teammate would take off your plate. No pitch.</p>
-            </div>
-            <div class="process-step">
-                <span class="ps-phase">Step 2</span>
-                <p class="ps-title">I build your teammate</p>
-                <p class="ps-desc">1–2 weeks. Custom-built, wired into the tools you already use. You see it working before you pay.</p>
-            </div>
-            <div class="process-step">
-                <span class="ps-phase">Step 3</span>
-                <p class="ps-title">We run the first weeks together</p>
-                <p class="ps-desc">I'm in the trenches while it learns your business — watching every action, tightening the rules, earning your trust.</p>
-            </div>
-            <div class="process-step">
-                <span class="ps-phase">Ongoing</span>
-                <p class="ps-title">It keeps getting better</p>
-                <p class="ps-desc">New work added as you need it. I watch it month to month. When something needs attention, you text me.</p>
-            </div>
-        </div>
-    </div>
-</section>
-
-<!-- ══════════════════════════════ FINAL CTA ══════════════════════════════ -->
-<section class="final-cta">
-    <div class="container">
-        <div class="final-cta-inner">
-            <h2 class="fade">Tell me what's eating<br><span>your time.</span></h2>
-            <p class="final-cta-sub fade">Fifteen minutes. I'll tell you exactly what your teammate would handle first — and you'll see it running before you pay a dollar.</p>
-            <button onclick="openModal()" class="btn-primary fade">Get your free assessment</button>
-            <p class="final-cta-note fade">Jake responds within a few hours. <a href="mailto:jake@appliedaiagent.ai">jake@appliedaiagent.ai</a></p>
-        </div>
-    </div>
-</section>
-
-<!-- FOOTER -->
-<footer>
-    <div class="footer-brand">
-        <a href="index.html" class="footer-logo">Applied AI Agent</a>
-        <span class="footer-location">Sonoma, CA &nbsp;·&nbsp; <a href="mailto:jake@appliedaiagent.ai" style="color:inherit;text-decoration:none;">jake@appliedaiagent.ai</a></span>
-        <p style="font-size:0.75rem;color:var(--text-light-soft);margin-top:0.625rem;max-width:280px;line-height:1.55;">One AI teammate per business — built, wired in, and run by a human who stays.</p>
-    </div>
-    <nav class="footer-links">
-        <a href="#week">What It Does</a>
-        <a href="#process">How It Works</a>
-        <a href="work.html">Use Cases</a>
-        <a href="contact.html">Contact</a>
-    </nav>
-    <p class="footer-copy">© 2026 Applied AI Agent</p>
-</footer>
-
-<script src="main.js"></script>
-<script src="demo-engine.js"></script>
-<script>
-// A week with your teammate: scenario tabs drive one shared feed
-const weekFeed = createDemoFeed(document.getElementById('week-demo'), 'week-winery', { flat: true });
-wireDemoChips(document.getElementById('scenario-tabs'), weekFeed);
-
-// The record: count-ups, spark draw, row stagger on scroll-in
-initMcDash(document.getElementById('mc-dash'));
-</script>
-</body>
+      </div>
+    </dialog>
+  </body>
 </html>
