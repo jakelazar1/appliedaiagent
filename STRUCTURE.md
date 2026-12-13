@@ -27,4 +27,6 @@ Test `/`, `/contact/`, and the legacy links. Check mouse, keyboard and touch ste
 
 ## Publishing
 
-Push reviewed changes to `main` and check the GitHub Pages deployment. The build excludes the product, outreach and documentation directories via `_config.yml`. The repository is public, so excluded files and their history remain visible on GitHub. Keep confidential records and credentials outside the repository.
+Push reviewed changes to `main` and check the GitHub Pages deployment. The build excludes the product and documentation directories via `_config.yml`. Anyone can read the repository history, including files excluded from Pages. Store outreach records, backups and credentials outside the repository. Start with a fresh clone before publishing changes from a checkout that predates the cleanup.
+
+Both meeting forms use the same Formspree endpoint. Manage submission notifications in Formspree and domain email forwarding in ImprovMX. Verify delivery to the intended inbox before adding an email link.
