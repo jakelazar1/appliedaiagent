@@ -8,7 +8,7 @@ The repository root is the single copy of the website. GitHub Pages builds the r
 - `contact/index.html` serves the standalone form at `/contact/`.
 - `contact.html` and `work.html` redirect old bookmarks.
 - `style.css` and `main.js` handle the shared layout, navigation and meeting request.
-- `assets/` contains fonts, artwork and the interactive scenes. `sculpture.js` draws the orange sculpture. `passage.js` draws the 15 TVs and handles steering. The whale stays inside the glass. The static image and lightweight poses are in `passage.webp` and `whale-poses.webp`.
+- `assets/` contains fonts, artwork and the interactive scenes. `balloon.js` renders the floating hot air balloon and its three designs. Browsers without WebGL use the matching `balloon*.webp` images. `passage.js` draws the 15 TVs and handles steering. The whale stays inside the glass. The static image and lightweight poses are in `passage.webp` and `whale-poses.webp`.
 - `trackrecord-pilot.html` is a separate standalone page. Keep its existing address.
 - `CNAME` configures the custom domain.
 
@@ -18,12 +18,12 @@ From the repository root, run the following commands.
 
 ```sh
 node --check main.js
-node --check assets/sculpture.js
+node --check assets/balloon.js
 node --check assets/passage.js
 python3 -m http.server 8181 --bind 127.0.0.1
 ```
 
-Test `/`, `/contact/`, and the legacy links. Check mouse, keyboard and touch steering. Verify that the meeting dialog opens and closes. Mock Formspree when testing submissions to avoid sending a real request.
+Test `/`, `/contact/`, and the legacy links. Move the mouse up on the opening screen or tap the balloon. Check that the burner lights before the balloon rises. Test rotation, design changes, pause and reduced motion. Check mouse, keyboard and touch steering for the whale. Verify that the meeting dialog opens and closes. Mock Formspree when testing submissions to avoid sending a real request.
 
 ## Publishing
 
