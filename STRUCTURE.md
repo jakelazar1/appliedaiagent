@@ -27,6 +27,8 @@ Test `/`, `/contact/`, and the legacy links. Move the mouse up on the opening sc
 
 ## Publishing
 
+When `style.css` or `assets/share.png` changes, update its `?v=` value on both pages to the first eight characters of the new file’s SHA-256 hash. This keeps the browser from mixing new markup with cached styles or artwork.
+
 Push reviewed changes to `main` and check the GitHub Pages deployment. The build excludes the product and documentation directories via `_config.yml`. Anyone can read the repository history, including files excluded from Pages. Store outreach records, backups and credentials outside the repository. Start with a fresh clone before publishing changes from a checkout that predates the cleanup.
 
 Both meeting forms use the same Formspree endpoint. Manage submission notifications in Formspree and domain email forwarding in ImprovMX. Verify delivery to the intended inbox before adding an email link.
