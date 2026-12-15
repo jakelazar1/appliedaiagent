@@ -17,10 +17,10 @@
   src: url('assets/fonts/ibm-plex-mono-latin-500-normal.woff2') format('woff2');
 }
 :root {
-  --paper: #f8f8f4;
+  --paper: #fff;
   --ink: #191917;
-  --copy: #51514b;
-  --rule: #d8d8cf;
+  --copy: #484e55;
+  --rule: #25395426;
   --orange: #ff551e;
   --space: clamp(80px, 8.8vw, 152px);
   --mono: 'IBM Plex Mono', monospace;
@@ -35,6 +35,7 @@ html {
   scroll-padding-top: var(--header);
 }
 body {
+  isolation: isolate;
   margin: 0;
   background: var(--paper);
   color: var(--ink);
@@ -213,8 +214,9 @@ h3 {
   position: sticky;
   top: 0;
   z-index: 6;
-  background: var(--paper);
-  transition: box-shadow 0.2s;
+  transition:
+    background-color 0.2s,
+    box-shadow 0.2s;
 }
 .head-inner,
 .foot-top {
@@ -223,7 +225,11 @@ h3 {
   align-items: center;
   justify-content: space-between;
 }
-.masthead.is-stuck {
+.masthead.is-stuck,
+.masthead.menu-open {
+  background: #ffffffe6;
+  -webkit-backdrop-filter: blur(18px);
+  backdrop-filter: blur(18px);
   box-shadow: 0 1px 0 var(--rule);
 }
 .brand {
@@ -274,6 +280,66 @@ nav a[aria-current]::after {
 }
 .menu-button {
   display: none;
+}
+
+/* Daylight through fluted glass */
+.daylight {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  overflow: hidden;
+  background:
+    radial-gradient(ellipse 23% 57% at 94% 32%, #c3e4ff, transparent 95%),
+    radial-gradient(ellipse 24% 47% at 68% 1%, #d7e9ff, transparent 89%),
+    radial-gradient(ellipse 24% 27% at 91% 71%, #ffddd39e, transparent 94%),
+    #fff;
+}
+.daylight::before,
+.daylight::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+}
+.daylight::before {
+  background:
+    radial-gradient(ellipse 25% 44% at 60% 54%, #fff 14%, transparent),
+    radial-gradient(ellipse 15% 44% at 40% 45%, #afdfff88, transparent 98%);
+  transform: translate3d(calc(23% + var(--light-x, 0%)), var(--light-y, 0%), 0);
+}
+.daylight canvas {
+  position: absolute;
+  top: -14%;
+  left: -5%;
+  width: 110%;
+  height: 128%;
+}
+.daylight::after {
+  background:
+    radial-gradient(ellipse 55% 87% at 22% 44%, #ffffffef 6%, #ffffffd9 38%, transparent 87%),
+    linear-gradient(#ffffff36, transparent 31% 52%, #ffffffea 97%);
+}
+.page-contact .daylight {
+  opacity: 0.8;
+}
+@media (max-width: 730px) {
+  .daylight {
+    background: radial-gradient(ellipse 95% 49% at 79% 68%, #baddff, #e1f1ff 61%, #fff);
+  }
+  .daylight::after {
+    background: linear-gradient(162deg, #ffffff99, #fffffffa 23%, #ffffffef 44%, transparent 70%, #fff 96%);
+  }
+  .daylight::before {
+    display: none;
+  }
+  .page-contact .daylight {
+    opacity: 0.27;
+  }
+}
+@media (forced-colors: active) {
+  .daylight {
+    display: none;
+  }
 }
 
 /* The opening spread */
@@ -453,7 +519,7 @@ nav a[aria-current]::after {
 .balloon figcaption {
   font-size: 11px;
   gap: 8px;
-  color: #605e59;
+  color: #4e5660;
   letter-spacing: 0.065em;
   margin-top: 10px;
   visibility: hidden;
@@ -477,7 +543,7 @@ nav a[aria-current]::after {
   content: '';
   width: 1px;
   height: 12px;
-  background: #c6c4bc;
+  background: #b4bdc4;
 }
 .touch-hint {
   display: none;
@@ -552,6 +618,7 @@ nav a[aria-current]::after {
 
 /* Integrations */
 .integrations {
+  background: #ffffffce;
   border-block: 1px solid var(--rule);
 }
 .tool-band {
@@ -573,7 +640,7 @@ nav a[aria-current]::after {
   align-items: center;
   justify-content: space-between;
   gap: 16px;
-  color: #41413c;
+  color: #383e44;
 }
 .tool {
   display: inline-flex;
@@ -950,7 +1017,7 @@ nav a[aria-current]::after {
   justify-content: center;
   font-size: 11px;
   letter-spacing: 0.065em;
-  color: #605e59;
+  color: #4e5660;
   gap: 8px;
   margin-top: 4px;
 }
@@ -1037,6 +1104,7 @@ nav a[aria-current]::after {
   }
 }
 .about {
+  background: linear-gradient(#ffffff85, white 86%);
   border-top: 1px solid var(--rule);
 }
 .about .wrap {
@@ -1167,7 +1235,12 @@ nav a[aria-current]::after {
   letter-spacing: -0.04em;
 }
 .contact-form {
-  background: #efefe9;
+  background: #ffffffcd;
+  box-shadow:
+    0 20px 70px #284e7210,
+    0 0 0 1px #fff;
+  -webkit-backdrop-filter: blur(16px);
+  backdrop-filter: blur(16px);
   border-radius: 22px;
   padding: clamp(26px, 3.5vw, 68px);
 }
@@ -1192,7 +1265,7 @@ dialog[open] {
   animation: enter 0.26s ease-out;
 }
 dialog::backdrop {
-  background: #1b1b16a1;
+  background: #121d2b91;
   backdrop-filter: blur(6px);
 }
 .dialog-inner {
@@ -1232,7 +1305,7 @@ select {
   width: 100%;
   margin-top: 6px;
   display: block;
-  border: 1px solid #ccccc2;
+  border: 1px solid #c5ccd2;
   background: #fff;
   padding: 12px 14px;
   font-size: 16px;
@@ -1289,6 +1362,7 @@ select:focus {
 
 /* Footer */
 footer {
+  background: var(--paper);
   border-top: 1px solid var(--rule);
 }
 .foot-top {
@@ -1311,7 +1385,7 @@ footer {
 .back-top {
   width: 46px;
   height: 46px;
-  border-color: #bdbdb4;
+  border-color: #bfc7ce;
 }
 @keyframes enter {
   from {
@@ -1478,6 +1552,9 @@ footer {
     padding: 0;
     border-radius: 0;
     background: none;
+    box-shadow: none;
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
   }
   .dialog-inner {
     padding: 26px;
